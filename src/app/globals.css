@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #EFEFF2;
+  --foreground: #262626;
+  --column: #F6F6F8;
+  --card: #FFFFFF;
+  --accent: #262626;
+  --button-text: #FEFEFE;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-sans);
+  --color-column: var(--column);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-button: var(--button-text);
+  --spacing: 1px;
 }
 
 body {

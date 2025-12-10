@@ -1,0 +1,18 @@
+export enum StatusEnum {
+  BACKLOG = 'backlog',
+  IN_PROGRESS = 'in_progress',
+  DONE = 'done',
+}
+
+export type Status = StatusEnum.BACKLOG | StatusEnum.IN_PROGRESS | StatusEnum.DONE;
+
+export type Label = 'frontend' | 'backend' | 'bug' | 'feature' | 'urgent';
+
+export interface Task {
+  id: string;
+  name: string;
+  key: string;
+  description: string;
+  status: Status;
+  labels: Label[];
+}
