@@ -7,7 +7,7 @@ interface Props {
   tasks: Task[];
 }
 
-export default function StatusColumn({ title, tasks }: Props) {
+const StatusColumn = ({ title, tasks }: Props)=> {
   return (
     <div className="bg-column px-12 pb-16 rounded-lg">
       <h2 className="text-[16px] my-16 ml-4 font-bold">{title}</h2>
@@ -23,3 +23,5 @@ export default function StatusColumn({ title, tasks }: Props) {
     </div>
   );
 }
+
+export default StatusColumn;

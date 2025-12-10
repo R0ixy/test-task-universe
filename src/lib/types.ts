@@ -8,6 +8,12 @@ export type Status = StatusEnum.BACKLOG | StatusEnum.IN_PROGRESS | StatusEnum.DO
 
 export type Label = 'frontend' | 'backend' | 'bug' | 'feature' | 'urgent';
 
+export enum Modals {
+  EDIT_TASK = 'editTask',
+  DELETE_TASK = 'deleteTask',
+  CREATE_TASK = 'createTask',
+}
+
 export interface Task {
   id: string;
   name: string;

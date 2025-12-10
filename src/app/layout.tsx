@@ -4,6 +4,8 @@ import { DM_Sans } from 'next/font/google';
 
 import QueryProvider from '@/providers/QueryProvider';
 import ToastProvider from '@/providers/ToastProvider';
+import ModalProvider from '@/providers/ModalProvider';
+import ModalRoot from '@/components/ModalRoot';
 
 import './globals.css';
 
@@ -24,8 +26,11 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${DMSans.className} antialiased`}>
         <QueryProvider>
-          <ToastProvider/>
-          {children}
+          <ModalProvider>
+            {children}
+            <ToastProvider/>
+            <ModalRoot />
+          </ModalProvider>
         </QueryProvider>
       </body>
     </html>

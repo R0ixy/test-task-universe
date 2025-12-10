@@ -2,6 +2,8 @@
 
 import { Toaster } from "sonner";
 
-export default function ToastProvider() {
+const ToastProvider = () => {
   return <Toaster richColors position="top-right" />;
 }
+
+export default ToastProvider;

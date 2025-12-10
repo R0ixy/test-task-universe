@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-export default function QueryProvider({ children }: { children: React.ReactNode }) {
+const QueryProvider = ({ children }: { children: React.ReactNode }) => {
   const [client] = useState(() => new QueryClient());
 
   return (
@@ -12,3 +12,5 @@ export default function QueryProvider({ children }: { children: React.ReactNode 
     </QueryClientProvider>
   );
 }
+
+export default QueryProvider;
