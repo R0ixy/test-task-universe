@@ -7,7 +7,7 @@ import { Task, StatusEnum, Modals } from '@/lib/types';
 import { useModal } from '@/providers/ModalProvider';
 import { getTasks } from '@/lib/utils';
 
-export default function TaskBoard() {
+const TaskBoard = () => {
   const { openModal } = useModal();
 
   const { data: tasks } = useQuery({
@@ -42,4 +42,6 @@ export default function TaskBoard() {
       </div>
     </div>
   );
-}
+};
+
+export default TaskBoard;

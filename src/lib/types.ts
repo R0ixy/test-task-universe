@@ -24,3 +24,8 @@ export interface Task {
 }
 
 export type Params = Promise<{ id: string }>;
+
+export type ApiError = {
+  message: string;
+  status: number;
+};

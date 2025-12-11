@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import React, { useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const QueryProvider = ({ children }: { children: React.ReactNode }) => {
   const [client] = useState(() => new QueryClient());

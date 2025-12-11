@@ -11,7 +11,7 @@ export async function PUT(req: NextRequest, { params }: { params: Params }) {
 
   const idx = tasks.findIndex(t => t.id === id);
 
-  if (idx === -1) return NextResponse.json({ message: "Not found" }, { status: 404 });
+  if (idx === -1) return NextResponse.json({ message: 'Not found' }, { status: 404 });
 
   tasks[idx] = { ...tasks[idx], ...body };
   await writeTasks(tasks);

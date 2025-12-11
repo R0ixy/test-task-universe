@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse } from 'next/server';
 
 import { readTasks, writeTasks } from '../utils';
 
@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   const exists = tasks.some(t => t.key === body.key);
   if (exists) {
     return NextResponse.json(
-      { message: "Key must be unique" },
+      { message: 'Key must be unique' },
       { status: 409 }
     );
   }

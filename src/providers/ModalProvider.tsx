@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from 'react';
 
-type ModalType = "editTask" | "deleteTask" | "createTask" | null;
+type ModalType = 'editTask' | 'deleteTask' | 'createTask' | null;
 
 interface ModalContextValue {
   type: ModalType;
@@ -36,8 +36,8 @@ const ModalProvider = ({ children }: { children: ReactNode }) => {
 
 export default ModalProvider;
 
-export function useModal() {
+export const useModal = () => {
   const ctx = useContext(ModalContext);
-  if (!ctx) throw new Error("useModal must be used inside <ModalProvider />");
+  if (!ctx) throw new Error('useModal must be used inside <ModalProvider />');
   return ctx;
 }

@@ -1,12 +1,13 @@
 "use client";
 
+import React from 'react';
 import clsx from 'clsx';
 
 import { Modals, StatusEnum, Task } from '@/lib/types';
 import { useModal } from '@/providers/ModalProvider';
 import { STATUSES_DICTIONARY } from '@/lib/constants';
 
-export default function TaskCard({ task }: { task: Task }) {
+const TaskCard: React.FC<{ task: Task }> = ({ task }) => {
   const { openModal } = useModal();
 
   const handleEditTask = () => {
@@ -59,4 +60,6 @@ export default function TaskCard({ task }: { task: Task }) {
       )}
     </div>
   );
-}
+};
+
+export default TaskCard;
