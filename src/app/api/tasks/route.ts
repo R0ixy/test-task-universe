@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { readTasks, writeTasks } from '@/lib/utils';
+
+import { readTasks, writeTasks } from '../utils';
 
 export async function GET() {
   const tasks = await readTasks();

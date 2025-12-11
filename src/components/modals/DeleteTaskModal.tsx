@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 
 import { Modals, Task } from '@/lib/types';
@@ -20,7 +22,7 @@ const DeleteTaskModal: React.FC<IProps> = ({ task }) => {
 
   const mutation = useMutation<Task, Error>({
     mutationFn: (values) =>
-      apiFetch<Task>(`/api/tasks/${task.id}`, {
+      apiFetch<Task>(`${process.env.NEXT_PUBLIC_BASE_URL}/api/tasks/${task.id}`, {
         method: 'DELETE',
         body: JSON.stringify(values),
       }),
@@ -29,8 +31,10 @@ const DeleteTaskModal: React.FC<IProps> = ({ task }) => {
   const onSubmit = () => {
     mutation.mutate(undefined,
     {
-      onSuccess: (updated) => {
-        queryClient.removeQueries({ queryKey: ["task", updated.id] });
+      onSuccess: (deleted) => {
+        queryClient.setQueryData<Task[]>(['tasks'], (old) =>
+          old?.filter((t) => t.id !== deleted.id) ?? [],
+        );
         toast.success('Successfully deleted');
         closeModal();
       },

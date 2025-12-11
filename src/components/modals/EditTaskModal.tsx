@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 
 import * as Dialog from '@radix-ui/react-dialog';
@@ -32,7 +34,7 @@ const EditTaskModal: React.FC<IProps> = ({ task }) => {
 
   const mutation = useMutation<Task, Error, IFormData>({
     mutationFn: (values) =>
-      apiFetch<Task>(`/api/tasks/${task.id}`, {
+      apiFetch<Task>(`${process.env.NEXT_PUBLIC_BASE_URL}/api/tasks/${task.id}`, {
         method: 'PUT',
         body: JSON.stringify(values),
       }),
@@ -63,7 +65,9 @@ const EditTaskModal: React.FC<IProps> = ({ task }) => {
     mutation.mutate(data,
       {
         onSuccess: (updated) => {
-          queryClient.setQueryData(["task", updated.id], updated);
+          queryClient.setQueryData<Task[]>(['tasks'], (old) =>
+            old?.map((t) => (t.id === updated.id ? updated : t)) ?? [updated],
+          );
           toast.success('Successfully updated');
           closeModal();
         },

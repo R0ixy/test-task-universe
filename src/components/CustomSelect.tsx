@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import * as PopOver from '@radix-ui/react-popover';
 import { ChevronDownIcon, CheckIcon } from 'lucide-react';

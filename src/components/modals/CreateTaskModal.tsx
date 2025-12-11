@@ -27,7 +27,7 @@ const CreateTaskModal = ()=> {
 
   const mutation = useMutation<Task, Error, IFormData>({
     mutationFn: (values) =>
-      apiFetch<Task>(`/api/tasks/`, {
+      apiFetch<Task>(`${process.env.NEXT_PUBLIC_BASE_URL}/api/tasks/`, {
         method: 'POST',
         body: JSON.stringify(values),
       }),
@@ -52,8 +52,10 @@ const CreateTaskModal = ()=> {
   const onSubmit = (data: IFormData) => {
     mutation.mutate(data,
       {
-        onSuccess: (updated) => {
-          queryClient.setQueryData(["task", updated.id], updated);
+        onSuccess: (created) => {
+          queryClient.setQueryData<Task[]>(['tasks'], (old) =>
+            old ? [...old, created] : [created],
+          );
           toast.success('Successfully created');
           closeModal();
         },

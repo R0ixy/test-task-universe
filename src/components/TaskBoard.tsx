@@ -5,19 +5,20 @@ import { useQuery } from '@tanstack/react-query';
 import StatusColumn from '@/components/StatusColumn';
 import { Task, StatusEnum, Modals } from '@/lib/types';
 import { useModal } from '@/providers/ModalProvider';
+import { getTasks } from '@/lib/utils';
 
-export default function TaskBoard({ initialTasks }: { initialTasks: Task[] }) {
+export default function TaskBoard() {
   const { openModal } = useModal();
 
   const { data: tasks } = useQuery({
     queryKey: ['tasks'],
-    queryFn: () => fetch('/api/tasks').then(r => r.json()),
-    initialData: initialTasks
+    queryFn: getTasks,
+    refetchOnMount: false,
   });
 
-  const backlog = tasks.filter((t: Task) => t.status === StatusEnum.BACKLOG);
-  const inProgress = tasks.filter((t: Task) => t.status === StatusEnum.IN_PROGRESS);
-  const done = tasks.filter((t: Task) => t.status === StatusEnum.DONE);
+  const backlog = tasks?.filter((t: Task) => t.status === StatusEnum.BACKLOG);
+  const inProgress = tasks?.filter((t: Task) => t.status === StatusEnum.IN_PROGRESS);
+  const done = tasks?.filter((t: Task) => t.status === StatusEnum.DONE);
 
   const handleCreateTask = () => {
     openModal(Modals.CREATE_TASK);

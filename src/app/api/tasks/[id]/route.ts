@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { Params } from '@/lib/types';
-import { readTasks, writeTasks } from '@/lib/utils';
+
+import { readTasks, writeTasks } from '../../utils';
 
 export async function PUT(req: NextRequest, { params }: { params: Params }) {
   const body = await req.json();
@@ -35,5 +36,5 @@ export async function DELETE(_: never, { params }: { params: Params }) {
   const updated = tasks.filter(t => t.id !== id);
   await writeTasks(updated);
 
-  return NextResponse.json({ success: true });
+  return NextResponse.json({ success: true, id: task.id });
 }

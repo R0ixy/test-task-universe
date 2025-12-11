@@ -15,6 +15,7 @@ export default function TaskCard({ task }: { task: Task }) {
 
   return (
     <div
+      data-task-id={task.id}
       onClick={handleEditTask}
       className="block p-12 bg-card rounded-[16px] cursor-pointer"
     >

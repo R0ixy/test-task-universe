@@ -23,6 +23,7 @@ const GlobalModal = () => {
             -translate-x-1/2 -translate-y-1/2
             rounded-3xl bg-[#EFEFF2] shadow-xl p-24
           "
+          aria-describedby={undefined}
         >
           {type === Modals.EDIT_TASK && <EditTaskModal task={data} />}
           {type === Modals.DELETE_TASK && <DeleteTaskModal task={data} />}

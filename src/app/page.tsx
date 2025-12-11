@@ -1,15 +1,23 @@
+"use server"
+
+import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
+
 import TaskBoard from '@/components/TaskBoard';
+import { getTasks } from '@/lib/utils';
 
 export default async function Home() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/tasks`, {
-    cache: "no-store"
-  });
+  const queryClient = new QueryClient();
 
-  const tasks = await res.json();
+  await queryClient.prefetchQuery({
+    queryKey: ['tasks'],
+    queryFn: getTasks,
+  });
 
   return (
     <div className="py-32 px-32">
-      <TaskBoard initialTasks={tasks} />
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <TaskBoard />
+      </HydrationBoundary>
     </div>
   );
 }
