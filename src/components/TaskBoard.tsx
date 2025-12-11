@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 
 import StatusColumn from '@/components/StatusColumn';
 import { Task, StatusEnum, Modals } from '@/lib/types';
-import CreateTaskModal from '@/components/modals/CreateTaskModal';
 import { useModal } from '@/providers/ModalProvider';
 
 export default function TaskBoard({ initialTasks }: { initialTasks: Task[] }) {

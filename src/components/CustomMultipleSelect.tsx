@@ -7,7 +7,7 @@ import clsx from 'clsx';
 interface IProps {
   options: string[];
   items: string[];
-  setItems: React.Dispatch<React.SetStateAction<string[]>>
+  setItems: (item: string[]) => void;
 }
 
 const CustomMultipleSelect: React.FC<IProps> = ({
@@ -18,14 +18,14 @@ const CustomMultipleSelect: React.FC<IProps> = ({
   const [dropDownOpen, setDropDownOpen] = useState(false);
 
   const handleRemoveItem = (item: string) => {
-    setItems(prev => prev.filter((x) => x !== item));
+    setItems(items.filter((x) => x !== item));
   }
 
   const handleAddOrRemoveItem = (item: string) => {
     if (items.includes(item)) {
-      setItems(prev => prev.filter((x) => x !== item));
+      setItems(items.filter((x) => x !== item));
     } else {
-      setItems(prev => [...prev, item]);
+      setItems([...items, item]);
     }
   }
 
@@ -60,7 +60,7 @@ const CustomMultipleSelect: React.FC<IProps> = ({
           {options.map((label) => (
             <div key={label} className="flex gap-4 cursor-pointer" onClick={() => handleAddOrRemoveItem(label)}>
               {!items.includes(label) ? <Square color="#262626" /> : <SquareCheck color="#262626"/>}
-              <div className="capitalize text-[#262626]">{label}</div>
+              <div className="capitalize text-[#262626] text-[14px] flex justify-center items-center">{label}</div>
             </div>
           ))}
         </PopOver.Content>

@@ -1,16 +1,71 @@
-import { useState } from 'react';
+"use client"
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { XIcon } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from 'sonner';
 
 import { useModal } from '@/providers/ModalProvider';
 import CustomMultipleSelect from '@/components/CustomMultipleSelect';
+import { StatusEnum, Task } from '@/lib/types';
+import { apiFetch } from '@/lib/typedFetch';
+import clsx from 'clsx';
 
 const AVAILABLE_LABELS = ['frontend', 'backend', 'bug', 'feature', 'urgent'];
 
+interface IFormData {
+  name: string;
+  key: string;
+  description: string;
+  status: string;
+  labels: string[];
+}
+
 export default function CreateTaskModal() {
   const { closeModal } = useModal();
-  const [labels, setLabels] = useState<string[]>([]);
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation<Task, Error, IFormData>({
+    mutationFn: (values) =>
+      apiFetch<Task>(`/api/tasks/`, {
+        method: 'POST',
+        body: JSON.stringify(values),
+      }),
+
+    onSuccess: (updated) => {
+      queryClient.setQueryData(["task", updated.id], updated);
+    }
+  });
+
+  const { register, setValue, watch, handleSubmit, formState: { errors, isDirty } } = useForm<IFormData>({
+    defaultValues: {
+      name: '',
+      key: '',
+      description: '',
+      status: StatusEnum.BACKLOG,
+      labels: [],
+    }
+  });
+
+  const setLabels = (label: string[]) => {
+    setValue('labels', label);
+  }
+
+  const labels = watch('labels');
+
+  const onSubmit = (data: IFormData) => {
+    mutation.mutate(data,
+      {
+        onSuccess: () => {
+          toast.success('Successfully created');
+          closeModal();
+        },
+        onError: (error) => {
+          toast.error(error.message);
+        }
+      });
+  };
 
   return (
     <div className="min-h-400">
@@ -23,21 +78,39 @@ export default function CreateTaskModal() {
       <Dialog.Title className="text-[18px] font-bold">Create Task</Dialog.Title>
       <div className="mt-32">
         <label htmlFor="name" className="block text-[12px] font-medium text-[#262626] mb-4">Task Name</label>
-        <input name="name" className="w-full h-36 px-12 py-9 bg-[#FEFEFE] text=[12px] font-normal rounded-[8px] placeholder-[#707070] tracking-[-0.18px] border border-[#FEFEFE] mb-16 outline-none" placeholder="e.g. SEO meta tags" />
-        <label htmlFor="key" className="block text-[12px] font-medium text-[#262626] mb-4">Task Key</label>
-        <input name="key" className="w-full h-36 px-12 py-9 bg-[#FEFEFE] text=[12px] font-normal rounded-[8px] placeholder-[#707070] tracking-[-0.18px] border border-[#FEFEFE] mb-16 outline-none" placeholder="e.g. TASK-005" />
-        <label htmlFor="description" className="block text-[12px] font-medium text-[#262626] mb-4">Description</label>
-        <textarea name="description" className="w-full h-88 px-12 py-9 bg-[#FEFEFE] text=[12px] font-normal rounded-[8px] placeholder-[#707070] tracking-[-0.18px] border border-[#FEFEFE] mb-16 resize-none outline-none" placeholder="Task Description"  />
-        <label htmlFor="labes" className="block text-[12px] font-medium text-[#262626] mb-4">Labels</label>
+        <input
+          className="w-full h-36 px-12 py-9 bg-[#FEFEFE] text=[12px] font-normal rounded-[8px] placeholder-[#707070] text-[12px] tracking-[-0.18px] border border-[#FEFEFE] outline-none"
+          placeholder="e.g. SEO meta tags"
+          {...register("name", { required: true })}
+        />
+        {errors.name && <span className="text-red-800 text-[10px]">Name is required!</span>}
+        <label htmlFor="key" className="block text-[12px] font-medium text-[#262626] mb-4 mt-16">Task Key</label>
+        <input
+          className="w-full h-36 px-12 py-9 bg-[#FEFEFE] text=[12px] font-normal rounded-[8px] placeholder-[#707070] text-[12px] tracking-[-0.18px] border border-[#FEFEFE] outline-none"
+          placeholder="e.g. TASK-005"
+          {...register("key", { required: true })}
+        />
+        {errors.key && <span className="text-red-800 text-[10px]">Key is required!</span>}
+        <label htmlFor="description" className="block text-[12px] font-medium text-[#262626] mb-4 mt-16">Description</label>
+        <textarea
+          className="w-full h-88 px-12 py-9 bg-[#FEFEFE] text=[12px] font-normal rounded-[8px] placeholder-[#707070] text-[12px] tracking-[-0.18px] border border-[#FEFEFE] resize-none outline-none"
+          placeholder="Task Description"
+          {...register("description", { required: false })}
+        />
+        <label htmlFor="labes" className="block text-[12px] font-medium text-[#262626] mb-4 mt-16">Labels</label>
         <CustomMultipleSelect options={AVAILABLE_LABELS} items={labels} setItems={setLabels} />
       </div>
 
       <div className="w-full flex justify-end">
         <button
-          className="h-36 w-150 mt-40 self-end bg-[#262626] text-[#FEFEFE] rounded-full cursor-pointer"
-          onClick={closeModal}
+          disabled={mutation.isPending}
+          className={clsx("h-36 w-150 mt-40 self-end bg-[#262626] text-[#FEFEFE] rounded-full cursor-pointer", {
+              'bg-[#A8A8A8]': mutation.isPending || errors?.name || errors?.key || !isDirty,
+            }
+          )}
+          onClick={handleSubmit(onSubmit)}
         >
-          Create
+          {mutation.isPending ? 'Loading' : 'Create'}
         </button>
       </div>
     </div>

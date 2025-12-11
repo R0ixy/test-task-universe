@@ -1,4 +1,4 @@
-export const TASKS = [
+export let tasks = [
   {
     "id": "6b8b4567-0e7e-4b1e-b13c-7a8d2f6b0b88",
     "name": "Fix login validation",

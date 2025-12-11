@@ -2,7 +2,8 @@
 
 import clsx from 'clsx';
 
-import { StatusEnum, Task } from '@/lib/types';
+import { Modals, StatusEnum, Task } from '@/lib/types';
+import { useModal } from '@/providers/ModalProvider';
 
 const STATUSES = {
   [StatusEnum.BACKLOG]: 'Backlog',
@@ -11,9 +12,16 @@ const STATUSES = {
 }
 
 export default function TaskCard({ task }: { task: Task }) {
+  const { openModal } = useModal();
+
+  const handleEditTask = () => {
+    // openModal(Modals.EDIT_TASK, task);
+  };
+
   return (
     <div
-      className="block p-12 bg-card rounded-[16px]"
+      onClick={handleEditTask}
+      className="block p-12 bg-card rounded-[16px] cursor-pointer"
     >
       <div className="flex justify-between items-start">
         <span
@@ -37,19 +45,21 @@ export default function TaskCard({ task }: { task: Task }) {
       <p className="text-[12px] text-[#262626B2] font-normal line-clamp-3">
         {task.description}
       </p>
-      <div className="h-1 bg-[#EEEEEE] w-[100%] my-16" />
 
       {task.labels.length > 0 && (
-        <div className="flex flex-wrap gap-4">
-          {task.labels.map(label => (
-            <span
-              key={label}
-              className="text-[10px] px-6 py-4 bg-[#F6F6F6] text-[#707070] font-semibold rounded-[4px] capitalize"
-            >
-              {label}
-            </span>
-          ))}
-        </div>
+        <>
+          <div className="h-1 bg-[#EEEEEE] w-[100%] my-16" />
+          <div className="flex flex-wrap gap-4">
+            {task.labels.map(label => (
+              <span
+                key={label}
+                className="text-[10px] px-6 py-4 bg-[#F6F6F6] text-[#707070] font-semibold rounded-[4px] capitalize"
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
