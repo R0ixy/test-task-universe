@@ -93,17 +93,6 @@
         "frontend",
         "bug"
       ]
-    },
-    {
-      "name": "dsfsdfsdf",
-      "key": "sdfsdfsdf",
-      "description": "dsfsdfsdfdsf",
-      "status": "backlog",
-      "labels": [
-        "frontend",
-        "bug"
-      ],
-      "id": "d6c39ac1-33ae-4b84-9621-c8f65173e326"
     }
   ]
 }

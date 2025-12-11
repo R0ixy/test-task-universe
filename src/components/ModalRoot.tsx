@@ -1,13 +1,13 @@
 "use client";
 
-import * as Dialog from "@radix-ui/react-dialog";
+import * as Dialog from '@radix-ui/react-dialog';
 
-import { useModal } from "@/providers/ModalProvider";
+import { useModal } from '@/providers/ModalProvider';
 import { Modals } from '@/lib/types';
 
-import EditTaskModal from "./modals/EditTaskModal";
-// import DeleteTaskModal from "./modals/DeleteTaskModal";
-import CreateTaskModal from "./modals/CreateTaskModal";
+import EditTaskModal from './modals/EditTaskModal';
+import DeleteTaskModal from './modals/DeleteTaskModal';
+import CreateTaskModal from './modals/CreateTaskModal';
 
 const GlobalModal = () => {
   const { type, data, closeModal } = useModal();
@@ -21,11 +21,11 @@ const GlobalModal = () => {
           className="
             fixed left-1/2 top-1/2
             -translate-x-1/2 -translate-y-1/2
-            w-[520px] rounded-3xl bg-[#EFEFF2] shadow-xl p-24
+            rounded-3xl bg-[#EFEFF2] shadow-xl p-24
           "
         >
           {type === Modals.EDIT_TASK && <EditTaskModal task={data} />}
-          {/*{type === Modals.DELETE_TASK && <DeleteTaskModal task={data} />}*/}
+          {type === Modals.DELETE_TASK && <DeleteTaskModal task={data} />}
           {type === Modals.CREATE_TASK && <CreateTaskModal />}
         </Dialog.Content>
       </Dialog.Portal>

@@ -1,17 +1,18 @@
 import React from 'react';
 
-import { StatusEnum, Task } from '@/lib/types';
 import * as Dialog from '@radix-ui/react-dialog';
 import { XIcon } from 'lucide-react';
-import CustomMultipleSelect from '@/components/CustomMultipleSelect';
 import clsx from 'clsx';
 import { useForm } from 'react-hook-form';
-import { STATUSES_DICTIONARY, TASK_LABELS, TASK_STATUSES } from '@/lib/constants';
-import { useModal } from '@/providers/ModalProvider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiFetch } from '@/lib/typedFetch';
 import { toast } from 'sonner';
+
+import CustomMultipleSelect from '@/components/CustomMultipleSelect';
 import CustomSelect from '@/components/CustomSelect';
+import { useModal } from '@/providers/ModalProvider';
+import { apiFetch } from '@/lib/typedFetch';
+import { Modals, Task } from '@/lib/types';
+import { STATUSES_DICTIONARY, TASK_LABELS, TASK_STATUSES } from '@/lib/constants';
 
 interface IProps {
   task: Task;
@@ -26,7 +27,7 @@ interface IFormData {
 }
 
 const EditTaskModal: React.FC<IProps> = ({ task }) => {
-  const { closeModal } = useModal();
+  const { closeModal, openModal } = useModal();
   const queryClient = useQueryClient();
 
   const mutation = useMutation<Task, Error, IFormData>({
@@ -35,10 +36,6 @@ const EditTaskModal: React.FC<IProps> = ({ task }) => {
         method: 'PUT',
         body: JSON.stringify(values),
       }),
-
-    onSuccess: (updated) => {
-      queryClient.setQueryData(["task", updated.id], updated);
-    }
   });
 
   const { register, setValue, watch, handleSubmit, formState: { errors, isDirty } } = useForm<IFormData>({
@@ -65,8 +62,9 @@ const EditTaskModal: React.FC<IProps> = ({ task }) => {
   const onSubmit = (data: IFormData) => {
     mutation.mutate(data,
       {
-        onSuccess: () => {
-          toast.success('Successfully created');
+        onSuccess: (updated) => {
+          queryClient.setQueryData(["task", updated.id], updated);
+          toast.success('Successfully updated');
           closeModal();
         },
         onError: (error) => {
@@ -75,8 +73,12 @@ const EditTaskModal: React.FC<IProps> = ({ task }) => {
       });
   };
 
+  const handleDeleteTask = () => {
+    openModal(Modals.DELETE_TASK, task);
+  };
+
   return (
-    <div className="min-h-400">
+    <div className="min-h-400 w-[520px]">
       <Dialog.Close
         className="absolute w-36 h-36 top-24 right-24 rounded-full bg-[#F6F6F6] flex justify-center items-center transition-opacity hover:opacity-100 cursor-pointer"
       >
@@ -113,10 +115,11 @@ const EditTaskModal: React.FC<IProps> = ({ task }) => {
         </div>
       </div>
 
-      <div className="w-full flex justify-end">
+      <div className="w-full flex justify-end items-center mt-40 gap-16">
+        <button onClick={handleDeleteTask} className="text-[#FF5656] text-[12px] font-medium cursor-pointer p-8">Delete Task</button>
         <button
           disabled={mutation.isPending || !!errors?.name || !!errors?.key || !isDirty}
-          className={clsx("h-36 w-150 mt-40 self-end bg-[#262626] text-[#FEFEFE] rounded-full cursor-pointer", {
+          className={clsx("h-36 w-150 self-end bg-[#262626] text-[#FEFEFE] rounded-full cursor-pointer", {
               'bg-[#A8A8A8]': mutation.isPending || errors?.name || errors?.key || !isDirty,
             }
           )}

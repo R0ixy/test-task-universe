@@ -31,10 +31,6 @@ const CreateTaskModal = ()=> {
         method: 'POST',
         body: JSON.stringify(values),
       }),
-
-    onSuccess: (updated) => {
-      queryClient.setQueryData(["task", updated.id], updated);
-    }
   });
 
   const { register, setValue, watch, handleSubmit, formState: { errors, isDirty } } = useForm<IFormData>({
@@ -56,7 +52,8 @@ const CreateTaskModal = ()=> {
   const onSubmit = (data: IFormData) => {
     mutation.mutate(data,
       {
-        onSuccess: () => {
+        onSuccess: (updated) => {
+          queryClient.setQueryData(["task", updated.id], updated);
           toast.success('Successfully created');
           closeModal();
         },
@@ -67,7 +64,7 @@ const CreateTaskModal = ()=> {
   };
 
   return (
-    <div className="min-h-400">
+    <div className="min-h-400 w-[520px]">
       <Dialog.Close
         className="absolute w-36 h-36 top-24 right-24 rounded-full bg-[#F6F6F6] flex justify-center items-center transition-opacity hover:opacity-100 cursor-pointer"
       >
