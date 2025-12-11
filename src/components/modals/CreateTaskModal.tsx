@@ -5,14 +5,13 @@ import { XIcon } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from 'sonner';
+import clsx from 'clsx';
 
 import { useModal } from '@/providers/ModalProvider';
 import CustomMultipleSelect from '@/components/CustomMultipleSelect';
 import { StatusEnum, Task } from '@/lib/types';
 import { apiFetch } from '@/lib/typedFetch';
-import clsx from 'clsx';
-
-const AVAILABLE_LABELS = ['frontend', 'backend', 'bug', 'feature', 'urgent'];
+import { TASK_LABELS } from '@/lib/constants';
 
 interface IFormData {
   name: string;
@@ -22,7 +21,7 @@ interface IFormData {
   labels: string[];
 }
 
-export default function CreateTaskModal() {
+const CreateTaskModal = ()=> {
   const { closeModal } = useModal();
   const queryClient = useQueryClient();
 
@@ -98,12 +97,12 @@ export default function CreateTaskModal() {
           {...register("description", { required: false })}
         />
         <label htmlFor="labes" className="block text-[12px] font-medium text-[#262626] mb-4 mt-16">Labels</label>
-        <CustomMultipleSelect options={AVAILABLE_LABELS} items={labels} setItems={setLabels} />
+        <CustomMultipleSelect options={TASK_LABELS} value={labels} onChange={setLabels} placeholder="Choose Label" />
       </div>
 
       <div className="w-full flex justify-end">
         <button
-          disabled={mutation.isPending}
+          disabled={mutation.isPending || !!errors?.name || !!errors?.key || !isDirty}
           className={clsx("h-36 w-150 mt-40 self-end bg-[#262626] text-[#FEFEFE] rounded-full cursor-pointer", {
               'bg-[#A8A8A8]': mutation.isPending || errors?.name || errors?.key || !isDirty,
             }
@@ -116,3 +115,5 @@ export default function CreateTaskModal() {
     </div>
   );
 }
+
+export default CreateTaskModal;

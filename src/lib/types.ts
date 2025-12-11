@@ -22,3 +22,5 @@ export interface Task {
   status: Status;
   labels: Label[];
 }
+
+export type Params = Promise<{ id: string }>;

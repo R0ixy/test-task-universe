@@ -4,18 +4,13 @@ import clsx from 'clsx';
 
 import { Modals, StatusEnum, Task } from '@/lib/types';
 import { useModal } from '@/providers/ModalProvider';
-
-const STATUSES = {
-  [StatusEnum.BACKLOG]: 'Backlog',
-  [StatusEnum.IN_PROGRESS]: 'In Progress',
-  [StatusEnum.DONE]: 'Done',
-}
+import { STATUSES_DICTIONARY } from '@/lib/constants';
 
 export default function TaskCard({ task }: { task: Task }) {
   const { openModal } = useModal();
 
   const handleEditTask = () => {
-    // openModal(Modals.EDIT_TASK, task);
+    openModal(Modals.EDIT_TASK, task);
   };
 
   return (
@@ -34,7 +29,7 @@ export default function TaskCard({ task }: { task: Task }) {
             }
           )}
         >
-          {STATUSES[task.status]}
+          {STATUSES_DICTIONARY[task.status]}
         </span>
       </div>
       <div className="flex flex-col gap-4 mb-12">
